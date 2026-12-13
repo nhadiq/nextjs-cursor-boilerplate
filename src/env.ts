@@ -25,7 +25,13 @@ const envSchema = z
       .enum(['true', 'false'])
       .optional()
       .default('false'),
+    EMAIL_PROVIDER: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.enum(['resend', 'sequenzy']).optional(),
+    ),
     RESEND_API_KEY: optionalNonEmptyString,
+    SEQUENZY_API_KEY: optionalNonEmptyString,
+    SEQUENZY_API_URL: optionalUrl,
     EMAIL_FROM: z.preprocess(
       (value) => (value === '' ? undefined : value),
       z.string().email().optional(),
