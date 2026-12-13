@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { afterEach, describe, it } from 'node:test';
-import { sendViaSequenzy } from './sequenzy';
+import { afterEach, describe, it } from 'vitest';
+import { sendViaSequenzy } from '@/lib/sequenzy';
 
 describe('sendViaSequenzy', () => {
   const originalFetch = globalThis.fetch;
